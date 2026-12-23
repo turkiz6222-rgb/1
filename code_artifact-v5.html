@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجلس القضاء العسكري - نماذج الشيرف</title>
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            navyBg: '#0b132b',
+            cardBg: '#16213e',
+            cardBgAlt: '#1b263b',
+            inputBg: '#33475e',
+            tealAccent: '#5ec2bc',
+            tealHover: '#64dfdf',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b132b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #33475e;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5ec2bc;
+    }
+
+    .glass-card {
+      background: rgba(22, 33, 62, 0.94);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(94, 194, 188, 0.14);
+      backdrop-filter: blur(8px);
+    }
+
+    .form-input {
+      background-color: #33475e;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+    .form-input::placeholder {
+      color: rgba(226, 232, 240, 0.55);
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #5ec2bc;
+      box-shadow: 0 0 0 2px rgba(94, 194, 188, 0.25);
+    }
+
+    .teal-btn {
+      background-color: #5ec2bc;
+      color: #0b132b;
+      font-weight: 800;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+    .teal-btn:hover {
+      background-color: #64dfdf;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(94, 194, 188, 0.3);
+    }
+    .teal-btn:active {
+      transform: translateY(0);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Background Watermarks */
+    .watermark-left,
+    .watermark-right {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 340px;
+      max-width: 34vw;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .watermark-left { left: 2%; }
+    .watermark-right { right: 2%; }
+
+    @media (max-width: 768px) {
+      .watermark-left,
+      .watermark-right {
+        width: 180px;
+        opacity: 0.04;
+      }
+    }
+
+    /* Right-side Background Theme Switcher */
+    .theme-dock {
+      position: fixed;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 14px;
+      background: rgba(11, 19, 43, 0.85);
+      border: 1px solid rgba(94, 194, 188, 0.25);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .theme-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .theme-dot:hover {
+      transform: scale(1.12);
+    }
+    .theme-dot.active {
+      border-color: #ffffff;
+      transform: scale(1.15);
+      box-shadow: 0 0 0 2px rgba(94, 194, 188, 0.5);
+    }
+    .dock-divider {
+      width: 22px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.16);
+      margin: 1px 0;
+    }
+    .dock-icon-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(94, 194, 188, 0.14);
+      border: 1px solid rgba(94, 194, 188, 0.45);
+      color: #5ec2bc;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .dock-icon-btn:hover {
+      transform: scale(1.12);
+      background: rgba(94, 194, 188, 0.28);
+    }
+    .dock-icon-btn.active {
+      background: #5ec2bc;
+      color: #0b132b;
+      box-shadow: 0 0 0 2px rgba(94, 194, 188, 0.35);
+    }
+
+    /* Right-side Optional Background Image Picker */
+    .bg-picker {
+      position: fixed;
+      top: 50%;
+      right: 62px;
+      width: min(310px, calc(100vw - 84px));
+      max-height: 84vh;
+      overflow-y: auto;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(17, 27, 52, 0.98);
+      border: 1px solid rgba(94, 194, 188, 0.3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      z-index: 58;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-50%) translateX(12px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    }
+    .bg-picker.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(-50%) translateX(0);
+    }
+    .bg-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .bg-preset {
+      position: relative;
+      height: 56px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .bg-preset:hover {
+      transform: translateY(-1px);
+      border-color: rgba(94, 194, 188, 0.55);
+    }
+    .bg-preset.active {
+      border-color: #5ec2bc;
+      box-shadow: 0 0 0 2px rgba(94, 194, 188, 0.3);
+    }
+    .bg-preset-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 2px 4px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0));
+    }
+
+    /* Right-side Charges Drawer */
+    .charges-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(390px, 92vw);
+      background: rgba(17, 27, 52, 0.98);
+      border-left: 1px solid rgba(94, 194, 188, 0.28);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      z-index: 60;
+      transform: translateX(104%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .charges-drawer.open {
+      transform: translateX(0);
+    }
+
+    /* Custom Themed Dropdown for الحكم */
+    .themed-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      left: 0;
+      z-index: 50;
+      border-radius: 12px;
+      background: var(--card-bg, rgba(22, 33, 62, 0.98));
+      border: 1px solid rgba(94, 194, 188, 0.3);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 6px;
+    }
+    .themed-dropdown-item {
+      width: 100%;
+      text-align: right;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f1f5f9;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .themed-dropdown-item:hover {
+      background-color: rgba(94, 194, 188, 0.18);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="font-cairo antialiased relative flex flex-col items-center justify-center py-8 px-4">
+
+  <!-- Secret Passcode Lock Screen -->
+  <div id="passcodeLock" class="fixed inset-0 z-[100] flex items-center justify-center p-4" style="background: rgba(7, 12, 28, 0.96); backdrop-filter: blur(14px);">
+    <div class="glass-card w-full max-w-[380px] p-6 sm:p-7 text-center fade-in">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-tealAccent/15 border border-tealAccent/35 flex items-center justify-center text-2xl">🔐</div>
+      <h2 class="text-xl font-extrabold text-tealAccent">رمز الدخول السري</h2>
+      <p class="text-xs text-slate-300 mt-1 mb-5">أدخل الرمز السري للوصول إلى نماذج الشرطة العسكرية</p>
+      <form onsubmit="verifyPasscode(event)" class="space-y-3.5">
+        <input id="passcodeInput" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="••••" class="form-input w-full px-4 py-3 text-center text-lg tracking-[0.35em] font-extrabold" autofocus />
+        <p id="passcodeError" class="text-xs font-bold text-rose-400 hidden">الرمز السري غير صحيح</p>
+        <button type="submit" class="teal-btn w-full py-3 text-sm">دخول</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Background Watermark SVGs: Police (Left) & Sheriff (Right) -->
+  <svg class="watermark-left" viewBox="0 0 300 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M150 15L275 55V175C275 260 218 320 150 345C82 320 25 260 25 175V55L150 15Z" stroke="#94a3b8" stroke-width="10" fill="#1e293b"/>
+    <path d="M150 34L256 68V173C256 246 208 298 150 321C92 298 44 246 44 173V68L150 34Z" stroke="#94a3b8" stroke-width="3"/>
+    <text x="150" y="105" text-anchor="middle" fill="#cbd5e1" font-size="38" font-weight="800" font-family="Arial, sans-serif">POLICE</text>
+    <path d="M150 125L168 175H220L178 206L194 256L150 226L106 256L122 206L80 175H132L150 125Z" fill="#94a3b8"/>
+    <text x="150" y="295" text-anchor="middle" fill="#cbd5e1" font-size="32" font-weight="800" font-family="Arial, sans-serif">DEPT.</text>
+  </svg>
+
+  <svg class="watermark-right" viewBox="0 0 300 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sheriffGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f3d27a"/>
+        <stop offset="50%" stop-color="#d4a73c"/>
+        <stop offset="100%" stop-color="#9e741c"/>
+      </linearGradient>
+    </defs>
+    <path d="M150 15L275 55V175C275 260 218 320 150 345C82 320 25 260 25 175V55L150 15Z" stroke="url(#sheriffGold)" stroke-width="11" fill="#2c1d11"/>
+    <path d="M150 33L256 67V173C256 246 208 298 150 321C92 298 44 246 44 173V67L150 33Z" stroke="url(#sheriffGold)" stroke-width="3.5"/>
+    <text x="150" y="103" text-anchor="middle" fill="url(#sheriffGold)" font-size="35" font-weight="900" font-family="Arial, sans-serif" letter-spacing="1">SHERIFF'S</text>
+    <!-- Wreath branches -->
+    <path d="M98 135C74 166 74 214 102 246" stroke="url(#sheriffGold)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M202 135C226 166 226 214 198 246" stroke="url(#sheriffGold)" stroke-width="5" stroke-linecap="round"/>
+    <!-- Center Sheriff's Office Emblem -->
+    <path d="M105 186C116 162 150 144 195 148L182 182L156 188L142 238L124 238L136 196L105 186Z" fill="url(#sheriffGold)"/>
+    <text x="115" y="268" text-anchor="middle" fill="url(#sheriffGold)" font-size="16" font-weight="800" font-family="Arial, sans-serif">SINCE</text>
+    <text x="188" y="268" text-anchor="middle" fill="url(#sheriffGold)" font-size="16" font-weight="800" font-family="Arial, sans-serif">2023</text>
+    <text x="150" y="305" text-anchor="middle" fill="url(#sheriffGold)" font-size="32" font-weight="900" font-family="Arial, sans-serif">DEPT.</text>
+  </svg>
+
+  <!-- Right-side Background Theme Switcher -->
+  <div class="theme-dock" title="تغيير لون الخلفية">
+    <button type="button" data-theme="navy" onclick="setBgTheme('navy')" title="أزرق غامق" class="theme-dot active" style="background:#0b132b;"></button>
+    <button type="button" data-theme="sheriff" onclick="setBgTheme('sheriff')" title="بني شيرف" class="theme-dot" style="background:#261910;"></button>
+    <button type="button" data-theme="black" onclick="setBgTheme('black')" title="أسود" class="theme-dot" style="background:#0b0c0e;"></button>
+    <button type="button" data-theme="crimson" onclick="setBgTheme('crimson')" title="أحمر داكن" class="theme-dot" style="background:#240d12;"></button>
+    <button type="button" data-theme="tactical" onclick="setBgTheme('tactical')" title="أخضر تكتيكي" class="theme-dot" style="background:#0d1f1a;"></button>
+    <span class="dock-divider"></span>
+    <button type="button" id="bgImageToggle" onclick="toggleBgImagePicker()" title="اختيار خلفية من الصور (اختياري)" aria-label="اختيار خلفية من الصور" class="dock-icon-btn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <path d="M21 15l-5-5L5 21" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Right-side Optional Background Image Picker -->
+  <div id="bgImagePicker" class="bg-picker" aria-label="اختيار خلفية من الصور">
+    <div class="flex items-start justify-between gap-2 mb-2.5">
+      <div>
+        <h3 class="text-sm font-extrabold text-tealAccent">🖼️ خلفية من الصور</h3>
+        <p class="text-[10px] text-slate-300 mt-0.5">اختياري — اختر صورة جاهزة أو من جهازك</p>
+      </div>
+      <button type="button" onclick="closeBgImagePicker()" aria-label="إغلاق" class="w-7 h-7 rounded-lg bg-inputBg/80 hover:bg-inputBg text-slate-200 hover:text-tealAccent font-bold flex items-center justify-center transition-colors">✕</button>
+    </div>
+
+    <div id="bgPresetGrid" class="bg-preset-grid"></div>
+
+    <div class="mt-3 pt-3 border-t border-slate-700/70 space-y-2">
+      <input id="bgImageFile" type="file" accept="image/*" class="hidden" onchange="handleBgImageFile(event)" />
+      <button type="button" onclick="document.getElementById('bgImageFile').click()" class="w-full py-2 rounded-lg bg-inputBg/80 hover:bg-inputBg border border-tealAccent/30 text-xs font-bold text-white transition-colors">
+        📁 رفع صورة من الجهاز
+      </button>
+      <div class="flex items-center gap-1.5">
+        <input id="bgImageUrl" type="url" placeholder="أو الصق رابط صورة..." class="form-input flex-1 min-w-0 px-2.5 py-2 text-[11px]" />
+        <button type="button" onclick="applyBgImageUrl()" class="px-3 py-2 rounded-lg bg-tealAccent text-navyBg text-[11px] font-extrabold hover:bg-tealHover transition-colors">تطبيق</button>
+      </div>
+      <button type="button" onclick="clearBgImage()" class="w-full py-1.5 rounded-lg text-[11px] font-bold text-rose-300 hover:text-rose-200 hover:bg-rose-500/10 transition-colors">
+        ↺ إزالة الخلفية الصورية
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-tealAccent text-navyBg font-extrabold px-5 py-2.5 rounded-xl shadow-2xl text-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">تم النسخ بنجاح</span>
+  </div>
+
+  <!-- Right-side Charges Drawer (opens when clicking السبب) -->
+  <aside id="chargesDrawer" class="charges-drawer p-5" aria-label="قائمة المخالفات والبنود">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-700/70">
+      <div>
+        <h3 class="text-base font-extrabold text-tealAccent">بنود المخالفات والاتهامات</h3>
+        <p class="text-[11px] text-slate-300">اضغط على أي بند لتعبئة حقل السبب تلقائياً</p>
+      </div>
+      <button onclick="closeChargesDrawer()" class="w-8 h-8 rounded-lg bg-inputBg/80 hover:bg-inputBg text-slate-200 hover:text-tealAccent font-bold flex items-center justify-center transition-colors">✕</button>
+    </div>
+
+    <div class="mt-3">
+      <input id="drawerSearch" type="text" placeholder="ابحث باسم المخالفة أو رقم البند (مثال: 1-13، 3-31)..." oninput="renderDrawerCharges()" class="form-input w-full px-3.5 py-2.5 text-xs" />
+    </div>
+
+    <div id="drawerFilters" class="flex flex-wrap gap-1.5 mt-3"></div>
+
+    <div id="drawerChargesList" class="mt-3 flex-1 overflow-y-auto space-y-1.5 pl-1"></div>
+  </aside>
+
+  <!-- Shared Datalist for All Charges (Degrees 1-7 + Fixed) -->
+  <datalist id="allChargesList"></datalist>
+
+  <!-- Shared Datalist for Common Penalties -->
+  <datalist id="commonPenaltiesList">
+    <option value="إنذار شفهي أول"></option>
+    <option value="إنذار شفهي ثاني"></option>
+    <option value="إنذار شفهي أخير"></option>
+    <option value="إنذار وظيفي أول"></option>
+    <option value="إنذار وظيفي ثاني"></option>
+    <option value="إنذار وظيفي أخير"></option>
+    <option value="كسر رتبة"></option>
+    <option value="فصل من الخدمة"></option>
+    <option value="غرامة فقط"></option>
+    <option value="تأخير ترقية 7 أيام"></option>
+    <option value="تأخير ترقية 14 يوم"></option>
+    <option value="تأخير ترقية 21 يوم"></option>
+    <option value="تقديرية من المسؤولين"></option>
+  </datalist>
+
+  <!-- Main Centered Vertical Container -->
+  <main class="relative z-10 w-full max-w-[480px] mx-auto my-auto flex flex-col justify-center min-h-[calc(100vh-4rem)]">
+
+    <!-- ==================== HOME VIEW (5 VERTICAL MENUS) ==================== -->
+    <section id="view-home" class="glass-card p-6 sm:p-8 fade-in">
+      <div class="text-center mb-6">
+        <h1 class="text-2xl font-extrabold text-tealAccent">الشرطة العسكرية</h1>
+        <p class="text-xs text-slate-300 mt-1">الشيرف - إدارة الطرق</p>
+      </div>
+
+      <div class="flex flex-col gap-3.5">
+        <button onclick="switchView('file')" class="w-full text-right p-4 rounded-xl bg-inputBg/70 hover:bg-inputBg border border-tealAccent/25 hover:border-tealAccent transition-all flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📁</span>
+            <div>
+              <div class="text-base font-bold text-white group-hover:text-tealAccent transition-colors">ملف تحقيق</div>
+              <div class="text-[11px] text-slate-300">إعداد ونسخ نموذج ملف التحقيق للدسكورد</div>
+            </div>
+          </div>
+          <span class="text-tealAccent text-lg font-bold">←</span>
+        </button>
+
+        <button onclick="switchView('ruling')" class="w-full text-right p-4 rounded-xl bg-inputBg/70 hover:bg-inputBg border border-tealAccent/25 hover:border-tealAccent transition-all flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">⚖️</span>
+            <div>
+              <div class="text-base font-bold text-white group-hover:text-tealAccent transition-colors">حكم عسكري</div>
+              <div class="text-[11px] text-slate-300">مجلس القضاء • نسخ البانر والبرقية</div>
+            </div>
+          </div>
+          <span class="text-tealAccent text-lg font-bold">←</span>
+        </button>
+
+        <button onclick="switchView('drop')" class="w-full text-right p-4 rounded-xl bg-inputBg/70 hover:bg-inputBg border border-tealAccent/25 hover:border-tealAccent transition-all flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📜</span>
+            <div>
+              <div class="text-base font-bold text-white group-hover:text-tealAccent transition-colors">إسقاط حكم عسكري</div>
+              <div class="text-[11px] text-slate-300">إصدار برقية وبانر إسقاط العقوبة</div>
+            </div>
+          </div>
+          <span class="text-tealAccent text-lg font-bold">←</span>
+        </button>
+
+        <button onclick="switchView('dismissal')" class="w-full text-right p-4 rounded-xl bg-inputBg/70 hover:bg-inputBg border border-tealAccent/25 hover:border-tealAccent transition-all flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🚫</span>
+            <div>
+              <div class="text-base font-bold text-white group-hover:text-tealAccent transition-colors">الفصل</div>
+              <div class="text-[11px] text-slate-300">إصدار قرار فصل من الخدمة العسكرية</div>
+            </div>
+          </div>
+          <span class="text-tealAccent text-lg font-bold">←</span>
+        </button>
+
+        <button onclick="switchView('reference')" class="w-full text-right p-4 rounded-xl bg-inputBg/70 hover:bg-inputBg border border-tealAccent/25 hover:border-tealAccent transition-all flex items-center justify-between group">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📋</span>
+            <div>
+              <div class="text-base font-bold text-white group-hover:text-tealAccent transition-colors">اللائحة والتنويهات</div>
+              <div class="text-[11px] text-slate-300">جدول الدرجات (1 - 7) والقوانين الثابتة</div>
+            </div>
+          </div>
+          <span class="text-tealAccent text-lg font-bold">←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 1: ملف تحقيق ==================== -->
+    <section id="view-file" class="hidden glass-card p-6 sm:p-7 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="switchView('home')" class="text-xs font-bold text-slate-300 hover:text-tealAccent flex items-center gap-1 transition-colors">
+          <span>→</span>
+          <span>العودة للقائمة الرئيسية</span>
+        </button>
+        <button onclick="resetFileForm()" class="text-[11px] font-bold text-slate-400 hover:text-white transition-colors">مسح</button>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-tealAccent text-center mb-5">ملف تحقيق</h2>
+
+      <div class="space-y-3.5">
+        <div>
+          <label for="invFileNum" class="block text-xs font-bold text-white mb-1">رقم ملف التحقيق:</label>
+          <input id="invFileNum" type="text" placeholder="أدخل رقم ملف التحقيق" oninput="updateFilePreview()" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="invInvestigatorId" class="block text-xs font-bold text-white mb-1">ايدي المحقق:</label>
+          <input id="invInvestigatorId" type="text" inputmode="numeric" placeholder="أدخل ايدي المحقق" oninput="updateFilePreview()" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="invSoldierId" class="block text-xs font-bold text-white mb-1">ايدي العسكري:</label>
+          <input id="invSoldierId" type="text" inputmode="numeric" placeholder="أدخل ايدي العسكري" oninput="updateFilePreview()" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="invRankType" class="block text-xs font-bold text-white mb-1">العسكري:</label>
+          <select id="invRankType" onchange="updateFilePreview()" class="form-input w-full px-3.5 py-2.5 text-sm">
+            <option value="فرد">فرد</option>
+            <option value="ضابط">ضابط</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="invCharge" class="block text-xs font-bold text-white mb-1">التهمة الموجهة:</label>
+          <div class="relative flex items-center">
+            <input id="invCharge" type="text" placeholder="اضغط هنا لفتح البنود أو اكتب التهمة" onfocus="openChargesDrawer('invCharge')" onclick="openChargesDrawer('invCharge')" oninput="updateFilePreview()" class="form-input w-full px-3.5 py-2.5 pl-24 text-sm" />
+            <button type="button" onclick="openChargesDrawer('invCharge')" class="absolute left-1.5 px-2.5 py-1.5 rounded-lg bg-navyBg/80 hover:bg-navyBg text-tealAccent text-[11px] font-bold border border-tealAccent/30 transition-colors">
+              البنود ☰
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="invAttended" class="block text-xs font-bold text-white mb-1">هل تم حضور الاستدعاء؟</label>
+          <select id="invAttended" onchange="updateFilePreview()" class="form-input w-full px-3.5 py-2.5 text-sm">
+            <option value="نعم">نعم</option>
+            <option value="لا">لا</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="invGuilty" class="block text-xs font-bold text-white mb-1">أثناء التحقيق مع العسكري هل اتضح أنه مذنب؟</label>
+          <select id="invGuilty" onchange="updateFilePreview()" class="form-input w-full px-3.5 py-2.5 text-sm">
+            <option value="نعم">نعم</option>
+            <option value="لا">لا</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="invPrevWarn" class="block text-xs font-bold text-white mb-1">هل سبق وحصل على إنذار وظيفي؟</label>
+          <select id="invPrevWarn" onchange="updateFilePreview()" class="form-input w-full px-3.5 py-2.5 text-sm">
+            <option value="لا">لا</option>
+            <option value="نعم">نعم</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-white mb-1">الحكم الأنسب:</label>
+          <div class="flex items-center gap-1.5">
+            <input id="invPenaltyText" list="commonPenaltiesList" type="text" placeholder="إنذار شفهي / وظيفي" oninput="updateFilePreview()" class="form-input flex-1 min-w-0 px-2.5 py-2.5 text-xs" />
+            <span class="text-tealAccent font-extrabold text-sm">+</span>
+            <input id="invPenaltyAmount" type="number" min="0" placeholder="القيمة" oninput="updateFilePreview()" class="form-input w-20 px-2.5 py-2.5 text-xs text-center" />
+            <select id="invPenaltyUnit" onchange="updateFilePreview()" class="form-input w-20 px-1.5 py-2.5 text-xs">
+              <option value="ألف">ألف</option>
+              <option value="مليون">مليون</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="invEvidence" class="block text-xs font-bold text-white mb-1">دليل القضية:</label>
+          <select id="invEvidence" onchange="updateFilePreview()" class="form-input w-full px-3.5 py-2.5 text-sm">
+            <option value="ميداني">ميداني</option>
+            <option value="فيديو">فيديو</option>
+            <option value="صورة">صورة</option>
+            <option value="أمر من">أمر من</option>
+          </select>
+        </div>
+
+        <button onclick="copyFromElement('filePreview', 'تم نسخ ملف التحقيق للدسكورد')" class="teal-btn w-full py-3 text-sm mt-2">
+          📋 نسخ ملف التحقيق
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: حكم عسكري (مجلس القضاء) ==================== -->
+    <section id="view-ruling" class="hidden glass-card p-6 sm:p-7 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="switchView('home')" class="text-xs font-bold text-slate-300 hover:text-tealAccent flex items-center gap-1 transition-colors">
+          <span>→</span>
+          <span>العودة للقائمة الرئيسية</span>
+        </button>
+        <button onclick="resetRulingForm()" class="text-[11px] font-bold text-slate-400 hover:text-white transition-colors">مسح</button>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-extrabold text-tealAccent text-center mb-5">حكم عسكري ( مجلس القضاء )</h2>
+
+      <div class="space-y-3.5">
+        <div>
+          <label for="rulFileNum" class="block text-xs font-bold text-white mb-1">رقم الملف:</label>
+          <input id="rulFileNum" type="text" placeholder="أدخل رقم الملف" oninput="updateRulingPreview()" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="rulSoldierId" class="block text-xs font-bold text-white mb-1">ايدي العسكري:</label>
+          <input id="rulSoldierId" type="text" inputmode="numeric" placeholder="أدخل ايدي العسكري" oninput="updateRulingPreview()" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="rulRankType" class="block text-xs font-bold text-white mb-1">العسكري:</label>
+          <select id="rulRankType" onchange="syncRulingDelay(); updateRulingPreview()" class="form-input w-full px-3.5 py-2.5 text-sm">
+            <option value="فرد">فرد</option>
+            <option value="ضابط">ضابط</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-white mb-1">الحكم:</label>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="relative flex-1 min-w-[100px]">
+              <input id="rulPenaltyText" type="text" autocomplete="off" placeholder="اكتب الحكم أو اختر من القائمة" onfocus="openPenaltyMenu()" onclick="openPenaltyMenu()" oninput="filterPenaltyMenu(); syncRulingDelay(); updateRulingPreview()" class="form-input w-full px-2.5 py-2.5 pl-7 text-xs" />
+              <button type="button" onclick="togglePenaltyMenu()" class="absolute left-2 top-1/2 -translate-y-1/2 text-slate-300 hover:text-tealAccent text-[10px]" aria-label="فتح قائمة الأحكام">▼</button>
+              <div id="rulPenaltyDropdown" class="themed-dropdown hidden"></div>
+            </div>
+            <span class="text-tealAccent font-extrabold text-sm">+</span>
+            <input id="rulPenaltyAmount" type="number" min="0" placeholder="القيمة" oninput="updateRulingPreview()" class="form-input w-16 px-2 py-2.5 text-xs text-center" />
+            <select id="rulPenaltyUnit" onchange="updateRulingPreview()" class="form-input w-16 px-1 py-2.5 text-xs">
+              <option value="ألف">ألف</option>
+              <option value="مليون">مليون</option>
+            </select>
+            <span class="text-tealAccent font-extrabold text-sm">+</span>
+            <select id="rulPenaltyDelay" onchange="updateRulingPreview()" title="تأخير الترقية" class="form-input w-[125px] px-1.5 py-2.5 text-xs">
+              <option value="">بدون تأخير</option>
+              <option value="تأخير ترقية 7 أيام">تأخير ترقية 7 أيام</option>
+              <option value="تأخير ترقية 14 يوم">تأخير ترقية 14 يوم</option>
+              <option value="تأخير ترقية 21 يوم">تأخير ترقية 21 يوم</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="rulSoldierRank" class="block text-xs font-bold text-white mb-1">رتبة العسكري (لضبط المخالفة تلقائياً):</label>
+          <select id="rulSoldierRank" onchange="autoFillPenaltyByRankAndReason()" class="form-input w-full px-3.5 py-2.5 text-sm">
+            <option value="">-- اختر الرتبة (اختياري) --</option>
+            <option value="jundi">جندي</option>
+            <option value="jundi_awwal">جندي أول</option>
+            <option value="arif_wakeel">عريف + وكيل رقيب</option>
+            <option value="raqeeb_awwal">رقيب + رقيب أول</option>
+            <option value="raees_ruqaba">رئيس رقباء</option>
+            <option value="mulazim">ملازم</option>
+            <option value="mulazim_awwal">ملازم أول</option>
+            <option value="naqeeb">نقيب</option>
+            <option value="raed">رائد</option>
+            <option value="muqaddam_rukn">مقدم ركن</option>
+            <option value="aqeed_rukn">عقيد ركن</option>
+            <option value="ameed_rukn">عميد ركن</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="rulReason" class="block text-xs font-bold text-white mb-1">السبب:</label>
+          <div class="relative flex items-center">
+            <input id="rulReason" type="text" placeholder="اضغط هنا لفتح البنود أو اكتب السبب" onfocus="openChargesDrawer('rulReason')" onclick="openChargesDrawer('rulReason')" oninput="autoFillPenaltyByRankAndReason(); updateRulingPreview()" class="form-input w-full px-3.5 py-2.5 pl-24 text-sm" />
+            <button type="button" onclick="openChargesDrawer('rulReason')" class="absolute left-1.5 px-2.5 py-1.5 rounded-lg bg-navyBg/80 hover:bg-navyBg text-tealAccent text-[11px] font-bold border border-tealAccent/30 transition-colors">
+              البنود ☰
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="rulBannerUrl" class="block text-xs font-bold text-white mb-1">رابط بانر الـ GIF:</label>
+          <input id="rulBannerUrl" type="url" placeholder="رابط صورة GIF للبانر" oninput="saveRulingBannerUrl()" class="form-input w-full px-3.5 py-2.5 text-xs" />
+        </div>
+
+        <div class="flex flex-col gap-2.5 pt-2">
+          <button onclick="copyRulingBanner()" class="teal-btn w-full py-2.5 text-sm">
+            📜 نسخ البانر
+          </button>
+          <button onclick="copyFromElement('rulingPreview', 'تم نسخ البرقية للدسكورد')" class="teal-btn w-full py-2.5 text-sm">
+            📋 نسخ البرقية
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: إسقاط حكم عسكري ==================== -->
+    <section id="view-drop" class="hidden glass-card p-6 sm:p-7 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="switchView('home')" class="text-xs font-bold text-slate-300 hover:text-tealAccent flex items-center gap-1 transition-colors">
+          <span>→</span>
+          <span>العودة للقائمة الرئيسية</span>
+        </button>
+        <button onclick="resetDropForm()" class="text-[11px] font-bold text-slate-400 hover:text-white transition-colors">مسح</button>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-tealAccent text-center mb-5">إسقاط حكم عسكري</h2>
+
+      <div class="space-y-3.5">
+        <div>
+          <label for="dropJudgeId" class="block text-xs font-bold text-white mb-1">ايدي القاضي مصدر القرار:</label>
+          <input id="dropJudgeId" type="text" inputmode="numeric" placeholder="أدخل ايدي القاضي" oninput="updateDropPreview()" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="dropIssuerId" class="block text-xs font-bold text-white mb-1">ايدي صاحب أمر إسقاط الحكم:</label>
+          <input id="dropIssuerId" type="text" inputmode="numeric" placeholder="أدخل ايدي صاحب الأمر" oninput="updateDropPreview()" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="dropTargetId" class="block text-xs font-bold text-white mb-1">ايدي العسكري عليه الحكم:</label>
+          <input id="dropTargetId" type="text" inputmode="numeric" placeholder="أدخل ايدي العسكري" oninput="updateDropPreview()" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="dropPenalty" class="block text-xs font-bold text-white mb-1">الحكم:</label>
+          <input id="dropPenalty" type="text" placeholder="أدخل الحكم" oninput="updateDropPreview()" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="dropLink" class="block text-xs font-bold text-white mb-1">رابط الحكم:</label>
+          <input id="dropLink" type="url" placeholder="ضع هنا رابط الحكم" oninput="updateDropPreview()" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="dropBannerUrl" class="block text-xs font-bold text-white mb-1">رابط بانر الـ GIF:</label>
+          <input id="dropBannerUrl" type="url" placeholder="رابط صورة GIF للبانر" oninput="saveDropBannerUrl()" class="form-input w-full px-3.5 py-2.5 text-xs" />
+        </div>
+
+        <div class="flex flex-col gap-2.5 pt-2">
+          <button onclick="copyDropBanner()" class="teal-btn w-full py-2.5 text-sm">
+            📜 نسخ البانر
+          </button>
+          <button onclick="copyFromElement('dropPreview', 'تم نسخ برقية الإسقاط للدسكورد')" class="teal-btn w-full py-2.5 text-sm">
+            📋 نسخ البرقية
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: الفصل ==================== -->
+    <section id="view-dismissal" class="hidden glass-card p-6 sm:p-7 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="switchView('home')" class="text-xs font-bold text-slate-300 hover:text-tealAccent flex items-center gap-1 transition-colors">
+          <span>→</span>
+          <span>العودة للقائمة الرئيسية</span>
+        </button>
+        <button onclick="resetDismissalForm()" class="text-[11px] font-bold text-slate-400 hover:text-white transition-colors">مسح</button>
+      </div>
+
+      <h2 class="text-2xl font-extrabold text-tealAccent text-center mb-5">قرار فصل</h2>
+
+      <div class="space-y-3.5">
+        <div>
+          <label for="disFileNum" class="block text-xs font-bold text-white mb-1">رقم الملف:</label>
+          <input id="disFileNum" type="text" placeholder="أدخل رقم الملف" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="disSoldierId" class="block text-xs font-bold text-white mb-1">ايدي العسكري:</label>
+          <input id="disSoldierId" type="text" placeholder="أدخل ايدي العسكري" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="disSoldierName" class="block text-xs font-bold text-white mb-1">اسم العسكري والكود:</label>
+          <input id="disSoldierName" type="text" placeholder="أدخل اسم العسكري والكود" class="form-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="disType" class="block text-xs font-bold text-white mb-1">الحكم (نوع الفصل):</label>
+          <select id="disType" onchange="toggleDismissalCustomType()" class="form-input w-full px-3.5 py-2.5 text-sm">
+            <option value="فصل من السلك العسكري + منع توظيف 14 يوم + غرامة مليون">فصل من السلك العسكري + منع توظيف 14 يوم + غرامة مليون</option>
+            <option value="فصل من الخدمة + غرامة مليون + منع توظيف 14 يوم + منع نهائي من القطاع">فصل + غرامة مليون + منع توظيف 14 يوم + منع نهائي</option>
+            <option value="فصل من السلك العسكري">فصل من السلك العسكري</option>
+            <option value="فصل تأديبي">فصل تأديبي</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+          <input id="disTypeCustom" type="text" placeholder="اكتب نوع الفصل يدوياً..." class="form-input w-full px-3.5 py-2.5 text-sm mt-2 hidden" />
+        </div>
+
+        <div>
+          <label for="disReason" class="block text-xs font-bold text-white mb-1">السبب:</label>
+          <div class="relative flex items-center">
+            <input id="disReason" type="text" placeholder="اضغط هنا لفتح البنود أو اكتب السبب" onfocus="openChargesDrawer('disReason')" onclick="openChargesDrawer('disReason')" class="form-input w-full px-3.5 py-2.5 pl-24 text-sm" />
+            <button type="button" onclick="openChargesDrawer('disReason')" class="absolute left-1.5 px-2.5 py-1.5 rounded-lg bg-navyBg/80 hover:bg-navyBg text-tealAccent text-[11px] font-bold border border-tealAccent/30 transition-colors">
+              البنود ☰
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="disBannerUrl" class="block text-xs font-bold text-white mb-1">رابط بانر الـ GIF:</label>
+          <input id="disBannerUrl" type="url" placeholder="رابط صورة GIF للبانر" oninput="saveDismissalBannerUrl()" class="form-input w-full px-3.5 py-2.5 text-xs" />
+        </div>
+
+        <div class="flex flex-col gap-2.5 pt-2">
+          <button onclick="copyDismissalBanner()" class="teal-btn w-full py-2.5 text-sm">
+            📜 نسخ البانر
+          </button>
+          <button onclick="copyFromElement('dismissalPreview', 'تم نسخ قرار الفصل للدسكورد')" class="teal-btn w-full py-3 text-sm">
+          📋 نسخ قرار الفصل
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: اللائحة والتنويهات ==================== -->
+    <section id="view-reference" class="hidden glass-card p-5 sm:p-6 fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="switchView('home')" class="text-xs font-bold text-slate-300 hover:text-tealAccent flex items-center gap-1 transition-colors">
+          <span>→</span>
+          <span>العودة للقائمة الرئيسية</span>
+        </button>
+      </div>
+
+      <h2 class="text-xl font-extrabold text-tealAccent text-center mb-4">اللائحة والتنويهات</h2>
+
+      <!-- Search -->
+      <input id="refSearch" type="text" placeholder="ابحث عن مخالفة أو رقم بند..." oninput="renderReferenceList()" class="form-input w-full px-3.5 py-2 text-xs mb-3" />
+
+      <!-- Compact Filter Pills -->
+      <div id="refFilters" class="flex flex-wrap gap-1.5 mb-3"></div>
+
+      <!-- Charges List -->
+      <div id="refChargesList" class="max-h-72 overflow-y-auto space-y-1.5 pl-1 mb-5"></div>
+
+      <!-- Important Notes -->
+      <div class="border-t border-slate-700/70 pt-4">
+        <h3 class="text-sm font-bold text-tealAccent mb-2.5">📌 تنويهات هامة</h3>
+        <ul id="refNotesList" class="space-y-2 text-[11px] text-slate-200 leading-relaxed"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ================== DATA ==================
+    const CHARGES = [
+      // Degree 1
+      { code: '1-1', degree: 1, title: 'استيقاف مروري او التصدي للمجرمين بشكل خاطئ' },
+      { code: '1-2', degree: 1, title: 'مخالفة قوانين نقاط التفتيش' },
+      { code: '1-3', degree: 1, title: 'إبقاء المجرم في الدورية والتوجه لحالات أخرى' },
+      { code: '1-4', degree: 1, title: 'مخالفة قوانين الميدان بشكل عام' },
+      { code: '1-5', degree: 1, title: 'مخالفة قوانين المشتركه' },
+      { code: '1-6', degree: 1, title: 'عدم تسليم الممنوعات' },
+      { code: '1-7', degree: 1, title: 'عدم تغيير المسمى الميداني' },
+      { code: '1-8', degree: 1, title: 'مخالفه قوانين الغفوة' },
+      { code: '1-9', degree: 1, title: 'دخول الحرم العسكري بالمركبة الشخصية' },
+      { code: '1-10', degree: 1, title: 'التفاعل مع برقية رسميه' },
+      { code: '1-11', degree: 1, title: 'اعطاء مخالفات غير مستحقه' },
+      { code: '1-12', degree: 1, title: 'عدم مباشرة الميدان' },
+      { code: '1-13', degree: 1, title: 'التعامل مع حالة دون تصريح مباشر من قبل مستلم الحالة' },
+      { code: '1-14', degree: 1, title: 'تخريب سيناريو' },
+      // Degree 2
+      { code: '2-1', degree: 2, title: 'تخطي المراجع' },
+      { code: '2-2', degree: 2, title: 'تغيب عن الموجة' },
+      { code: '2-3', degree: 2, title: 'عدم التجاوب - إهمال التوجيهات في الراديو' },
+      { code: '2-4', degree: 2, title: 'عدم الإلتزام بالعهدة العسكرية' },
+      { code: '2-5', degree: 2, title: 'صعود فرود بشكل مخالف' },
+      { code: '2-6', degree: 2, title: 'عدم الاتزام بالمظهر العسكري ( حلاقة الشعر -الخ..)' },
+      { code: '2-7', degree: 2, title: 'عدم الالتزام بالأنظمة المرورية' },
+      { code: '2-8', degree: 2, title: 'وضع حواجز او كشك بدون اذن' },
+      { code: '2-9', degree: 2, title: 'تكرير طلب رتبة عالية بلا مبرر مقنع' },
+      { code: '2-10', degree: 2, title: 'مخالفة قوانين تسجيل الدخول والخروج' },
+      { code: '2-11', degree: 2, title: 'استخدام المنشن بشكل خاطئ' },
+      { code: '2-12', degree: 2, title: 'التأخر عن الاصطفاف' },
+      { code: '2-13', degree: 2, title: 'رفع السلاح في غير الحالات الجنائية' },
+      { code: '2-14', degree: 2, title: 'عدم الإلتزام ببرتوكولات الراديو' },
+      { code: '2-15', degree: 2, title: 'الانسحاب قبل انتهاء الحاله' },
+      { code: '2-16', degree: 2, title: 'عدم الألتزام بالقيافة العسكرية' },
+      { code: '2-17', degree: 2, title: 'التخريم اثناء السناريو' },
+      // Degree 3
+      { code: '3-1', degree: 3, title: 'عدم التقيد بقواعد المطارادات' },
+      { code: '3-2', degree: 3, title: 'مخالفة قوانين الإعتقال أو التعامل مع المتهمين' },
+      { code: '3-3', degree: 3, title: 'تهاون مع مجرم' },
+      { code: '3-4', degree: 3, title: 'سوء التعامل مع الحالات' },
+      { code: '3-5', degree: 3, title: 'مخالفة قوانين التوجه إلى الحالات' },
+      { code: '3-6', degree: 3, title: 'مخالفة تعاميم أو قوانين ادارة الشيرف المحدثة' },
+      { code: '3-7', degree: 3, title: 'دخول موجه الرقابة دون اذن اعلى رتبة في الميدان' },
+      { code: '3-8', degree: 3, title: 'التهرب من إستلام مهام مركز العمليات' },
+      { code: '3-9', degree: 3, title: 'مخالفه قوانين العمليات' },
+      { code: '3-10', degree: 3, title: 'التدخل في مهمات أو صلاحيات الغير بأي شكل من الأشكال' },
+      { code: '3-11', degree: 3, title: 'تسجيل دخول لمباشرة حالة ثم تسجيل خروجه' },
+      { code: '3-12', degree: 3, title: 'إضافة شروط الهروب الأمن غير المحددة ضمن التعميمات' },
+      { code: '3-13', degree: 3, title: 'طلق النار بطريقه غير نظاميه' },
+      { code: '3-14', degree: 3, title: 'تحرير الرهائن بدون اذن او الفشل في تحريرها' },
+      { code: '3-15', degree: 3, title: 'مخالفه قوانين المركبات' },
+      { code: '3-16', degree: 3, title: 'مخالفه قوانين السجن | سجن غير صحيح' },
+      { code: '3-17', degree: 3, title: 'كشف هويه الاستخبارات العامة' },
+      { code: '3-18', degree: 3, title: 'الانسحاب من موقع التوجيه بدون اذن' },
+      { code: '3-19', degree: 3, title: 'مخالفة قوانين الإجازة الداخلية' },
+      { code: '3-20', degree: 3, title: 'عدم الإلتزام بضوابط التفاوض' },
+      { code: '3-21', degree: 3, title: 'عدم أحترام مدرب الدورة' },
+      { code: '3-22', degree: 3, title: 'اعطاء امر مخالف' },
+      { code: '3-23', degree: 3, title: 'استخدام التيزر بشكل مخالف' },
+      { code: '3-24', degree: 3, title: 'استعمال المركبة كسلاح' },
+      { code: '3-25', degree: 3, title: 'اسقاط اعزل' },
+      { code: '3-26', degree: 3, title: 'عدم احترام الأفراد فيما بينهم' },
+      { code: '3-27', degree: 3, title: 'مخالفة قوانين السجلات الجنائية' },
+      { code: '3-28', degree: 3, title: 'استعمال سلاح غير مخصص للحالة' },
+      { code: '3-29', degree: 3, title: 'عدم الالتزام بضوابط السيناريوهات' },
+      { code: '3-30', degree: 3, title: 'مخالفة قوانين الدورات' },
+      { code: '3-31', degree: 3, title: 'بند مخالفة (3-31)' },
+      { code: '3-32', degree: 3, title: 'بند مخالفة (3-32)' },
+      // Degree 4
+      { code: '4-1', degree: 4, title: 'العبث بالعهدة العسكرية' },
+      { code: '4-2', degree: 4, title: 'التقصير في العمل الأداري أو الميداني' },
+      { code: '4-3', degree: 4, title: 'عدم الاتزام بالزي العسكري المحدد لرتبتك' },
+      { code: '4-4', degree: 4, title: 'عدم الجدية اثناء الدوام كعسكري' },
+      { code: '4-5', degree: 4, title: 'استخدام السلطة بغير حق' },
+      { code: '4-6', degree: 4, title: 'إهمال الرتب العليا للميدان' },
+      { code: '4-7', degree: 4, title: 'الاساءه لـ الشرطة العسكريه باي شكل من الاشكال' },
+      { code: '4-8', degree: 4, title: 'حيازة سلاح غير مصرح له' },
+      { code: '4-9', degree: 4, title: 'تعاطي ممنوعات' },
+      { code: '4-10', degree: 4, title: 'عدم تقدير حياة' },
+      { code: '4-11', degree: 4, title: 'مجادلة ضابط' },
+      { code: '4-12', degree: 4, title: 'مخالفة قوانين المصادرة سواء بالأخذ او بالتخزين' },
+      { code: '4-13', degree: 4, title: 'التعامل مع حالة دون تصريح مباشر من قبل مستلم الحالة' },
+      { code: '4-14', degree: 4, title: 'تخريب سيناريو' },
+      // Degree 5
+      { code: '5-1', degree: 5, title: 'المناقشة أمام الأفراد' },
+      { code: '5-2', degree: 5, title: 'الكذب على المسؤولين' },
+      { code: '5-3', degree: 5, title: 'استخدام السلطة او الوظيفه للمصلحه الشخصيه' },
+      { code: '5-4', degree: 5, title: 'مخالفة أمر مباشر او عدم انصياع لـ الأوامر' },
+      { code: '5-5', degree: 5, title: 'مباشرة الميدان دون كسر إجازة داخلية او خارجية' },
+      { code: '5-6', degree: 5, title: 'التلفظ على مواطن او الاساءه له باي شكل من الاشكال' },
+      { code: '5-7', degree: 5, title: 'استعمال السنايبر بشكل غير نظامي' },
+      { code: '5-8', degree: 5, title: 'عدم احترام ضابط' },
+      { code: '5-9', degree: 5, title: 'عدم تمثيل العسكري بصورة صحيحة بأي شكل من الأشكال' },
+      // Degree 6
+      { code: '6-1', degree: 6, title: 'الترصد لزملائك بغاية الحقد سواء بسبب او بغير سبب' },
+      { code: '6-2', degree: 6, title: 'عدم احترام الرتب العليا' },
+      { code: '6-3', degree: 6, title: 'عدم تنفيذ الجزاء الذي عليك' },
+      { code: '6-4', degree: 6, title: 'الإساءة للأمن العام سواء خارج او داخل الرول بلاي أو بأي شكل من الأشكال' },
+      { code: '6-5', degree: 6, title: 'تسريب معلومات او نسخ جداول ادارة الشيرف و نقلها الى سيرفرات اخرى' },
+      // Degree 7
+      { code: '7-1', degree: 7, title: 'تخريب برتبة عسكرية' },
+      { code: '7-2', degree: 7, title: 'عدم تواجد لفترة طويلة' },
+      { code: '7-3', degree: 7, title: 'عدم الانصياع لاوامر القادة' },
+      { code: '7-4', degree: 7, title: 'التهرب الوظيفي' },
+      { code: '7-5', degree: 7, title: 'عدم تسديد الغرامات لاكثر من اسبوعين' },
+      { code: '7-6', degree: 7, title: 'فساد عسكري' },
+      { code: '7-7', degree: 7, title: 'التستر على امر مخالف باي شكل من الاشكال' },
+      // Fixed Violations
+      { code: 'ث-1', degree: 'ثابت', title: 'اعتراض على حكم صحيح', penalty: 'انذار شفهي اخير + غرامة 500 الف لكافة الرتب' },
+      { code: 'ث-2', degree: 'ثابت', title: 'عدم تسجيل الدخول في الخدمة', penalty: 'جندي لعريف: شفهي أول + 150 الف | وكيل لرئيس رقباء: + 250 الف | ملازم فأعلى: + 350 الف' },
+      { code: 'ث-3', degree: 'ثابت', title: 'عدم الالتزام بنموذج الفصل اثناء سيناريو', penalty: 'أفراد: شفهي أول + 250 الف | ضباط: درجة أولى' },
+      { code: 'ث-4', degree: 'ثابت', title: 'اهمال المركبة', penalty: 'جندي لعريف: 200 الف | وكيل لرئيس رقباء: 300 الف | ملازم فأعلى: 500 الف' },
+      { code: 'ث-5', degree: 'ثابت', title: 'مخالفة قوانين رسائل ادارة الشيرف', penalty: 'انذار شفهي اول + غرامة 150 الف' },
+      { code: 'ث-6', degree: 'ثابت', title: 'التعرض للسجن الرقابي اثناء الاجازة', penalty: 'ضباط: 500 الف/ساعة | أفراد: 100 الف/ساعة' },
+      { code: 'ث-7', degree: 'ثابت', title: 'عدم مطابقة المسمى في الفايف ام للأفراد', penalty: 'جندي لعريف: شفهي أول + 250 الف | وكيل لرئيس رقباء: شفهي أول + 350 الف' },
+      { code: 'ث-8', degree: 'ثابت', title: 'عدم مطابقة المسمى في الفايف ام للضباط', penalty: 'ملازم لنقيب: أول وثاني + 550 الف | رائد للواء: أخير + مليون' },
+      { code: 'ث-9', degree: 'ثابت', title: 'تلفيت من الدسكورد', penalty: 'فصل + غرامة مليون + منع توظيف 14 يوم + منع نهائي' },
+      { code: 'ث-10', degree: 'ثابت', title: 'تخطي مراجع لمنسوبي الشرطة العسكرية', penalty: 'اعفاء من الشرطة العسكرية بعد مراجعة الرئاسة' }
+    ];
+
+    const IMPORTANT_NOTES = [
+      'في حال تكرار المخالفة يتم تدبيل العقوبة (تضرب الغرامة في 2).',
+      'تأخير الترقية عند الحكم: الأفراد — الوظيفي الثاني 7 أيام، الوظيفي الثالث 14 يوم | الضباط — الوظيفي الأول 7 أيام، الوظيفي الثاني 14 يوم، الوظيفي الثالث 21 يوم.',
+      'البنود قابلة للتعديل ويرجى مراجعتها بشكل مستمر.',
+      'في حال البند لم يكن متوفر سيتم محاسبتك تقديرياً.',
+      'لا يزال أي تحذير شفهي لحين سداد الغرامة - لا يزال أي انذار وظيفي إلا بعد انتهاء المدة وتسديد الغرامة.',
+      'في حال لم تحضر المحكمة خلال 24 ساعة واتضح أن تبريرك مقنع يتم إزالة نصف العقوبة فقط.'
+    ];
+
+    let activeRefFilter = 'all';
+    let activeDrawerFilter = 'all';
+    let drawerTargetInputId = 'rulReason';
+    const DEFAULT_RULING_BANNER_URL = 'https://cdn.discordapp.com/attachments/1526277644759339129/1584256745839136849/009a6418b1b6667f.gif?ex=6b295d92&is=6b280c12&hm=678af03294635cf066693feb6378d20b7ee430955042a23fa4cf8e09f9a1c828&';
+    const DEFAULT_DROP_BANNER_URL = 'https://cdn.discordapp.com/attachments/1550632499384688640/1559509762096369745/d7b01609cc533c02.gif';
+    const DEFAULT_DISMISSAL_BANNER_URL = 'https://cdn.discordapp.com/attachments/1550632499384688640/1559516799115202590/370b33d4e9959e11.gif';
+
+    function openChargesDrawer(targetId) {
+      drawerTargetInputId = targetId || 'rulReason';
+      const drawer = document.getElementById('chargesDrawer');
+      if (drawer) {
+        drawer.classList.add('open');
+        renderDrawerFilters();
+        renderDrawerCharges();
+      }
+    }
+
+    function saveRulingBannerUrl() {
+      const url = (document.getElementById('rulBannerUrl')?.value || '').trim();
+      try { localStorage.setItem('sheriff_ruling_banner_url', url); } catch (e) {}
+    }
+
+    function copyRulingBanner() {
+      const savedUrl = (document.getElementById('rulBannerUrl')?.value || '').trim();
+      if (savedUrl) {
+        copyRaw(savedUrl, 'تم نسخ رابط بانر الـ GIF للدسكورد');
+        return;
+      }
+      const banner = [
+        '━━━━━━━━━━━━━━━━━━',
+        '⚖️ **مجلس القضاء العسكري • صدور حكم عسكري**',
+        '━━━━━━━━━━━━━━━━━━'
+      ].join('\n');
+      copyRaw(banner, 'تم نسخ البانر النصي (أضف رابط GIF بالأعلى لنسخه)');
+    }
+
+    function closeChargesDrawer() {
+      document.getElementById('chargesDrawer').classList.remove('open');
+    }
+
+    function renderDrawerFilters() {
+      const opts = [
+        { id: 'all', label: 'الكل' },
+        { id: '1', label: 'د 1' },
+        { id: '2', label: 'د 2' },
+        { id: '3', label: 'د 3' },
+        { id: '4', label: 'د 4' },
+        { id: '5', label: 'د 5' },
+        { id: '6', label: 'د 6' },
+        { id: '7', label: 'د 7' },
+        { id: 'ثابت', label: 'الأحكام الثابتة' }
+      ];
+      document.getElementById('drawerFilters').innerHTML = opts.map(o => {
+        const active = activeDrawerFilter === o.id;
+        return `<button type="button" data-drawer-filter="true" onclick="setDrawerFilter('${o.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+          active ? 'bg-tealAccent text-navyBg' : 'bg-inputBg/70 text-slate-300 hover:text-white'
+        }">${o.label}</button>`;
+      }).join('');
+    }
+
+    function setDrawerFilter(id) {
+      activeDrawerFilter = id;
+      renderDrawerFilters();
+      renderDrawerCharges();
+    }
+
+    function renderDrawerCharges() {
+      const q = (document.getElementById('drawerSearch').value || '').trim().toLowerCase().replace(/\s+/g, '');
+      const filtered = CHARGES.filter(c => {
+        const matchDeg = activeDrawerFilter === 'all' || String(c.degree) === activeDrawerFilter;
+        const normCode = c.code.toLowerCase().replace(/\s+/g, '');
+        const normTitle = c.title.toLowerCase().replace(/\s+/g, '');
+        const matchQ = !q || normTitle.includes(q) || normCode.includes(q) || String(c.degree).includes(q);
+        return matchDeg && matchQ;
+      });
+
+      document.getElementById('drawerChargesList').innerHTML = filtered.length
+        ? filtered.map(c => `
+          <button type="button" onclick="selectDrawerCharge('${c.title.replace(/'/g, "\\'")}')" class="w-full text-right p-2.5 rounded-xl bg-navyBg/80 hover:bg-inputBg/80 border border-slate-700/60 hover:border-tealAccent/60 transition-all">
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-tealAccent/15 text-tealAccent">${c.code}</span>
+              <span class="text-[10px] text-slate-400">${c.degree === 'ثابت' ? 'الأحكام الثابتة' : 'درجة ' + c.degree}</span>
+            </div>
+            <div class="text-xs font-semibold text-white leading-snug">${c.title}</div>
+            ${c.penalty ? `<div class="text-[10px] text-tealAccent/90 mt-0.5">${c.penalty}</div>` : ''}
+          </button>
+        `).join('')
+        : `<div class="text-center py-6 text-xs text-slate-400">لا توجد مخالفات مطابقة للبحث</div>`;
+    }
+
+    function selectDrawerCharge(title) {
+      const input = document.getElementById(drawerTargetInputId);
+      if (input) {
+        input.value = title;
+        input.dataset.chargeTitle = title;
+        if (drawerTargetInputId === 'rulReason') {
+          autoFillPenaltyByRankAndReason();
+          updateRulingPreview();
+        }
+        if (drawerTargetInputId === 'invCharge') updateFilePreview();
+      }
+      closeChargesDrawer();
+      showToast('تم اختيار التهمة');
+    }
+
+    document.addEventListener('click', (e) => {
+      const drawer = document.getElementById('chargesDrawer');
+      if (!drawer || !drawer.classList.contains('open')) return;
+      const clickedInsideDrawer = drawer.contains(e.target);
+      const clickedFilterBtn = e.target.closest('[data-drawer-filter="true"]');
+      const clickedReasonTrigger = e.target.closest('#rulReason, #invCharge, #disReason, [onclick*="openChargesDrawer"]');
+      if (!clickedInsideDrawer && !clickedFilterBtn && !clickedReasonTrigger) {
+        closeChargesDrawer();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeChargesDrawer();
+    });
+
+    // ================== NAVIGATION ==================
+    const BG_THEMES = {
+      navy: { bg: '#0b132b', card: 'rgba(22, 33, 62, 0.94)', input: '#33475e', accent: '#5ec2bc' },
+      sheriff: { bg: '#261910', card: 'rgba(54, 36, 23, 0.95)', input: '#4d3522', accent: '#d4a73c' },
+      black: { bg: '#0b0c0e', card: 'rgba(20, 22, 26, 0.96)', input: '#272b33', accent: '#e5e7eb' },
+      crimson: { bg: '#240d12', card: 'rgba(52, 18, 26, 0.95)', input: '#4f222d', accent: '#f87171' },
+      tactical: { bg: '#0d1f1a', card: 'rgba(20, 46, 39, 0.95)', input: '#254d42', accent: '#34d399' }
+    };
+
+    function setBgTheme(key) {
+      const t = BG_THEMES[key] || BG_THEMES.navy;
+      document.body.style.backgroundColor = t.bg;
+      document.documentElement.style.setProperty('--card-bg', t.card);
+      document.querySelectorAll('.glass-card').forEach(card => {
+        card.style.background = t.card;
+      });
+      document.querySelectorAll('.form-input').forEach(inp => {
+        inp.style.backgroundColor = t.input;
+      });
+      document.querySelectorAll('.teal-btn').forEach(btn => {
+        btn.style.backgroundColor = t.accent;
+      });
+      document.querySelectorAll('.theme-dot').forEach(dot => {
+        dot.classList.toggle('active', dot.dataset.theme === key);
+      });
+      try { localStorage.setItem('sheriff_bg_theme', key); } catch (e) {}
+    }
+
+    // ================== OPTIONAL BACKGROUND IMAGE PICKER ==================
+    const BG_IMAGE_STORAGE_KEY = 'sheriff_bg_image';
+    let currentBgImage = '';
+
+    function makeSvgBg(content) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice">${content}</svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    const BG_IMAGE_PRESETS = [
+      {
+        id: 'navy-grid',
+        name: 'أزرق تكتيكي',
+        url: makeSvgBg(`<defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081024"/><stop offset="0.55" stop-color="#13274d"/><stop offset="1" stop-color="#0a1834"/></linearGradient>
+          <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#5ec2bc" stroke-opacity="0.14" stroke-width="1"/></pattern>
+          <radialGradient id="glow" cx="0.78" cy="0.18" r="0.72"><stop offset="0" stop-color="#5ec2bc" stop-opacity="0.32"/><stop offset="1" stop-color="#5ec2bc" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glow2" cx="0.1" cy="0.9" r="0.6"><stop offset="0" stop-color="#3b82f6" stop-opacity="0.24"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="600" height="900" fill="url(#bg)"/>
+        <rect width="600" height="900" fill="url(#grid)"/>
+        <rect width="600" height="900" fill="url(#glow)"/>
+        <rect width="600" height="900" fill="url(#glow2)"/>`)
+      },
+      {
+        id: 'sheriff-gold',
+        name: 'شيرف ذهبي',
+        url: makeSvgBg(`<defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#160c05"/><stop offset="0.5" stop-color="#3a2411"/><stop offset="1" stop-color="#140b05"/></linearGradient>
+          <radialGradient id="glow" cx="0.5" cy="0.32" r="0.68"><stop offset="0" stop-color="#e2b24a" stop-opacity="0.4"/><stop offset="1" stop-color="#e2b24a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="600" height="900" fill="url(#bg)"/>
+        <g stroke="#d4a73c" stroke-opacity="0.1" stroke-width="14"><path d="M-120 760L700 40"/><path d="M-40 880L780 160"/><path d="M-200 640L620 -80"/></g>
+        <rect width="600" height="900" fill="url(#glow)"/>
+        <circle cx="300" cy="290" r="130" fill="none" stroke="#d4a73c" stroke-opacity="0.12" stroke-width="2"/>
+        <circle cx="300" cy="290" r="170" fill="none" stroke="#d4a73c" stroke-opacity="0.07" stroke-width="1.5"/>`)
+      },
+      {
+        id: 'charcoal',
+        name: 'فحمي',
+        url: makeSvgBg(`<defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06070a"/><stop offset="0.55" stop-color="#1c1f27"/><stop offset="1" stop-color="#0c0d11"/></linearGradient>
+          <pattern id="diag" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V26" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/></pattern>
+          <radialGradient id="glow" cx="0.25" cy="0.15" r="0.65"><stop offset="0" stop-color="#94a3b8" stop-opacity="0.22"/><stop offset="1" stop-color="#94a3b8" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="600" height="900" fill="url(#bg)"/>
+        <rect width="600" height="900" fill="url(#diag)"/>
+        <rect width="600" height="900" fill="url(#glow)"/>`)
+      },
+      {
+        id: 'crimson',
+        name: 'أحمر قاني',
+        url: makeSvgBg(`<defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14050a"/><stop offset="0.5" stop-color="#4b0f1d"/><stop offset="1" stop-color="#1a060c"/></linearGradient>
+          <pattern id="stripes" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M0 54L54 0" stroke="#f87171" stroke-opacity="0.1" stroke-width="2"/></pattern>
+          <radialGradient id="glow" cx="0.7" cy="0.2" r="0.7"><stop offset="0" stop-color="#ef4444" stop-opacity="0.36"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="600" height="900" fill="url(#bg)"/>
+        <rect width="600" height="900" fill="url(#stripes)"/>
+        <rect width="600" height="900" fill="url(#glow)"/>`)
+      },
+      {
+        id: 'tactical-camo',
+        name: 'تكتيكي',
+        url: makeSvgBg(`<defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07140f"/><stop offset="0.55" stop-color="#153428"/><stop offset="1" stop-color="#091b15"/></linearGradient>
+        </defs>
+        <rect width="600" height="900" fill="url(#bg)"/>
+        <g fill-opacity="0.45">
+          <path d="M-40 120C80 40 180 70 210 150C240 230 120 300 10 270C-80 245 -100 170 -40 120Z" fill="#2b6a52"/>
+          <path d="M360 40C470 -10 580 60 560 150C545 230 430 250 370 200C310 150 290 75 360 40Z" fill="#1e4a3a"/>
+          <path d="M120 390C250 320 390 380 380 490C372 590 240 650 130 600C30 555 10 440 120 390Z" fill="#245642"/>
+          <path d="M380 560C500 510 640 580 620 690C602 790 460 830 370 770C280 710 280 600 380 560Z" fill="#0f2a21"/>
+          <path d="M-60 680C60 620 190 670 180 780C172 880 40 920 -70 870C-160 830 -150 730 -60 680Z" fill="#2c6b53"/>
+        </g>`)
+      },
+      {
+        id: 'desert',
+        name: 'صحراوي',
+        url: makeSvgBg(`<defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#2a1608"/><stop offset="0.5" stop-color="#6b3f1d"/><stop offset="1" stop-color="#2b170a"/></linearGradient>
+          <radialGradient id="sun" cx="0.75" cy="0.22" r="0.5"><stop offset="0" stop-color="#ffd08a" stop-opacity="0.45"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="600" height="900" fill="url(#bg)"/>
+        <rect width="600" height="900" fill="url(#sun)"/>
+        <path d="M0 640C140 560 260 620 380 600C480 585 550 520 600 540V900H0Z" fill="#3b2311" fill-opacity="0.75"/>
+        <path d="M0 740C150 690 290 760 420 730C510 710 560 680 600 690V900H0Z" fill="#221308" fill-opacity="0.8"/>`)
+      }
+    ];
+
+    function renderBgPresetGrid() {
+      const grid = document.getElementById('bgPresetGrid');
+      if (!grid) return;
+      grid.innerHTML = BG_IMAGE_PRESETS.map(p => `
+        <button type="button" class="bg-preset ${currentBgImage === p.url ? 'active' : ''}" style="background-image:url('${p.url}')" onclick="applyBgImagePreset('${p.id}')" title="${p.name}">
+          <span class="bg-preset-label">${p.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function applyBgImage(url, opts = {}) {
+      const clean = (url || '').trim();
+      currentBgImage = clean;
+      const body = document.body;
+      if (!clean) {
+        body.style.backgroundImage = '';
+        body.style.backgroundSize = '';
+        body.style.backgroundPosition = '';
+        body.style.backgroundRepeat = '';
+        body.style.backgroundAttachment = '';
+        if (!opts.skipSave) {
+          try { localStorage.removeItem(BG_IMAGE_STORAGE_KEY); } catch (e) {}
+        }
+      } else {
+        const safeUrl = clean.replace(/\\/g, '%5C').replace(/"/g, '%22');
+        body.style.backgroundImage = `linear-gradient(rgba(4, 9, 20, 0.56), rgba(4, 9, 20, 0.56)), url("${safeUrl}")`;
+        body.style.backgroundSize = 'cover';
+        body.style.backgroundPosition = 'center';
+        body.style.backgroundRepeat = 'no-repeat';
+        body.style.backgroundAttachment = 'fixed';
+        if (!opts.skipSave) {
+          try { localStorage.setItem(BG_IMAGE_STORAGE_KEY, clean); }
+          catch (e) { showToast('تم تطبيق الخلفية (مساحة الحفظ ممتلئة)'); }
+        }
+      }
+      const toggle = document.getElementById('bgImageToggle');
+      if (toggle) toggle.classList.toggle('active', !!clean);
+      renderBgPresetGrid();
+    }
+
+    function applyBgImagePreset(id) {
+      const preset = BG_IMAGE_PRESETS.find(p => p.id === id);
+      if (!preset) return;
+      applyBgImage(preset.url);
+      showToast('تم تطبيق الخلفية: ' + preset.name);
+      closeBgImagePicker();
+    }
+
+    function toggleBgImagePicker() {
+      const picker = document.getElementById('bgImagePicker');
+      if (!picker) return;
+      picker.classList.toggle('open');
+      if (picker.classList.contains('open')) renderBgPresetGrid();
+    }
+
+    function closeBgImagePicker() {
+      const picker = document.getElementById('bgImagePicker');
+      if (picker) picker.classList.remove('open');
+    }
+
+    function clearBgImage() {
+      applyBgImage('');
+      showToast('تمت إزالة الخلفية الصورية');
+    }
+
+    function applyBgImageUrl() {
+      const input = document.getElementById('bgImageUrl');
+      const url = (input?.value || '').trim();
+      if (!url) { showToast('الصق رابط صورة أولاً'); return; }
+      try {
+        const parsed = new URL(url, window.location.href);
+        if (!/^https?:$/.test(parsed.protocol) && !url.startsWith('data:image/')) {
+          showToast('أدخل رابط صورة صحيح (https)');
+          return;
+        }
+      } catch (e) {
+        showToast('رابط الصورة غير صحيح');
+        return;
+      }
+      applyBgImage(url);
+      if (input) input.value = '';
+      showToast('تم تطبيق خلفية الصورة');
+      closeBgImagePicker();
+    }
+
+    function handleBgImageFile(event) {
+      const input = event?.target;
+      const file = input?.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('الملف المختار ليس صورة');
+        if (input) input.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxDim = 1600;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            applyBgImage(canvas.toDataURL('image/jpeg', 0.82));
+          } catch (err) {
+            applyBgImage(dataUrl);
+          }
+          showToast('تم تطبيق صورة الخلفية');
+          closeBgImagePicker();
+        };
+        img.onerror = () => {
+          applyBgImage(dataUrl);
+          showToast('تم تطبيق صورة الخلفية');
+          closeBgImagePicker();
+        };
+        img.src = dataUrl;
+      };
+      reader.onerror = () => showToast('تعذر قراءة الصورة');
+      reader.readAsDataURL(file);
+      if (input) input.value = '';
+    }
+
+    document.addEventListener('click', (e) => {
+      const picker = document.getElementById('bgImagePicker');
+      if (!picker || !picker.classList.contains('open')) return;
+      if (!picker.contains(e.target) && !e.target.closest('#bgImageToggle')) {
+        closeBgImagePicker();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeBgImagePicker();
+    });
+
+    // ================== CUSTOM THEMED PENALTY DROPDOWN ==================
+    const COMMON_PENALTIES = [
+      'إنذار شفهي أول',
+      'إنذار شفهي ثاني',
+      'إنذار شفهي أخير',
+      'إنذار وظيفي أول',
+      'إنذار وظيفي ثاني',
+      'إنذار وظيفي أخير',
+      'كسر رتبة',
+      'فصل من الخدمة',
+      'غرامة فقط',
+      'تقديرية من المسؤولين'
+    ];
+
+    function renderPenaltyMenu(query = '') {
+      const menu = document.getElementById('rulPenaltyDropdown');
+      if (!menu) return;
+      const q = query.trim().toLowerCase();
+      const items = COMMON_PENALTIES.filter(p => !q || p.toLowerCase().includes(q));
+      menu.innerHTML = items.length
+        ? items.map(p => `<button type="button" class="themed-dropdown-item" onclick="selectPenaltyOption('${p.replace(/'/g, "\\'")}')">${p}</button>`).join('')
+        : `<div class="text-center py-2 text-[11px] text-slate-400">لا توجد خيارات مطابقة</div>`;
+    }
+
+    function openPenaltyMenu() {
+      const menu = document.getElementById('rulPenaltyDropdown');
+      if (!menu) return;
+      renderPenaltyMenu(document.getElementById('rulPenaltyText')?.value || '');
+      menu.classList.remove('hidden');
+    }
+
+    function closePenaltyMenu() {
+      const menu = document.getElementById('rulPenaltyDropdown');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    function togglePenaltyMenu() {
+      const menu = document.getElementById('rulPenaltyDropdown');
+      if (!menu) return;
+      if (menu.classList.contains('hidden')) openPenaltyMenu();
+      else closePenaltyMenu();
+    }
+
+    function filterPenaltyMenu() {
+      const menu = document.getElementById('rulPenaltyDropdown');
+      if (!menu) return;
+      renderPenaltyMenu(document.getElementById('rulPenaltyText')?.value || '');
+      menu.classList.remove('hidden');
+    }
+
+    function selectPenaltyOption(val) {
+      const input = document.getElementById('rulPenaltyText');
+      if (input) input.value = val;
+      closePenaltyMenu();
+      syncRulingDelay();
+      updateRulingPreview();
+    }
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('rulPenaltyDropdown');
+      if (!menu || menu.classList.contains('hidden')) return;
+      if (!e.target.closest('#rulPenaltyDropdown') && !e.target.closest('#rulPenaltyText') && !e.target.closest('[onclick="togglePenaltyMenu()"]')) {
+        closePenaltyMenu();
+      }
+    });
+
+    function switchView(name) {
+      ['home', 'file', 'ruling', 'drop', 'dismissal', 'reference'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================== TOAST & COPY ==================
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function copyRaw(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg || 'تم النسخ بنجاح');
+      } catch (e) {
+        showToast('تعذر النسخ تلقائياً');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyFromElement(id, msg) {
+      if (id === 'filePreview') return copyRaw(buildFileMessage(), msg);
+      if (id === 'rulingPreview') return copyRaw(buildRulingMessage(), msg);
+      if (id === 'dropPreview') return copyRaw(buildDropMessage(), msg);
+      if (id === 'dismissalPreview') return copyRaw(buildDismissalMessage(), msg);
+    }
+
+    function formatMention(val, fallback = '<@ID>') {
+      const clean = (val || '').trim();
+      if (!clean) return fallback;
+      if (/^\d+$/.test(clean)) return `<@${clean}>`;
+      if (clean.startsWith('<@') || clean.startsWith('@')) return clean;
+      return `@${clean}`;
+    }
+
+    function cleanChargeTitle(raw) {
+      const s = (raw || '').trim();
+      if (!s) return 'غير محدد';
+      return s.replace(/^\[[^\]]+\]\s*/, '').trim() || s;
+    }
+
+    function formatCompositePenalty(text, amount, unit, delay) {
+      const t = (text || '').trim();
+      const a = (amount || '').trim();
+      const d = (delay || '').trim();
+      const parts = [];
+      if (t) parts.push(t);
+      if (a) parts.push(`غرامة ${a} ${unit}`);
+      if (d && !t.includes('تأخير ترقية')) parts.push(d);
+      return parts.length ? parts.join(' + ') : 'غير محدد';
+    }
+
+    // ================== PAGE 1: ملف تحقيق ==================
+    function buildFileMessage() {
+      const fileNum = (document.getElementById('invFileNum')?.value || '').trim() || '1212';
+      const invId = formatMention(document.getElementById('invInvestigatorId')?.value, '<@1098175372325048380>');
+      const solId = formatMention(document.getElementById('invSoldierId')?.value, '<@934492490357149789>');
+      const charge = cleanChargeTitle(document.getElementById('invCharge')?.value);
+      const chargeText = charge === 'غير محدد' ? 'تخطي المراجع' : charge;
+      const attended = document.getElementById('invAttended')?.value || 'نعم';
+      const guilty = document.getElementById('invGuilty')?.value || 'نعم';
+      const prevWarn = document.getElementById('invPrevWarn')?.value || 'لا';
+      const penaltyText = (document.getElementById('invPenaltyText')?.value || '').trim();
+      const penaltyAmount = (document.getElementById('invPenaltyAmount')?.value || '').trim();
+      const penaltyUnit = document.getElementById('invPenaltyUnit')?.value || 'ألف';
+      const bestPenalty = (penaltyText || penaltyAmount)
+        ? formatCompositePenalty(penaltyText, penaltyAmount, penaltyUnit)
+        : 'إنذار شفهي أول + غرامة 100 ألف';
+      const evidence = document.getElementById('invEvidence')?.value || 'ميداني';
+
+      return [
+        `** الموضوع : فتح ملف تحقيق رقم : ${fileNum}**`,
+        '',
+        `** المحقق : ${invId} **  `,
+        '',
+        `** على العسكري المذكور : ${solId} **`,
+        '',
+        `** التهمة الموجهة اليه : ${chargeText} **`,
+        '',
+        `** هل تم حضور الاستدعاء : ${attended} **`,
+        '',
+        `** اثناء التحقيق مع العسكري هل اتضح انه مذنب : ${guilty} **`,
+        '',
+        `** هل سبق وحصل العسكري على انذار وظيفي : ${prevWarn} **`,
+        '',
+        `** الحكم الأنسب : ${bestPenalty} **`,
+        '',
+        '** في الختام نرجو من مجلس القضاء العسكري النظر في القضية واعطاء الحكم المناسب **',
+        '',
+        `** دليل القضية : ${evidence} **`
+      ].join('\n');
+    }
+
+    function updateFilePreview() {}
+
+    function resetFileForm() {
+      ['invFileNum', 'invInvestigatorId', 'invSoldierId', 'invCharge', 'invPenaltyText', 'invPenaltyAmount'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const rankEl = document.getElementById('invRankType');
+      if (rankEl) rankEl.selectedIndex = 0;
+      const attEl = document.getElementById('invAttended');
+      if (attEl) attEl.selectedIndex = 0;
+      const guiltyEl = document.getElementById('invGuilty');
+      if (guiltyEl) guiltyEl.selectedIndex = 0;
+      const warnEl = document.getElementById('invPrevWarn');
+      if (warnEl) warnEl.selectedIndex = 0;
+      const unitEl = document.getElementById('invPenaltyUnit');
+      if (unitEl) unitEl.selectedIndex = 0;
+      const evEl = document.getElementById('invEvidence');
+      if (evEl) evEl.selectedIndex = 0;
+      updateFilePreview();
+    }
+
+    // ================== PAGE 2: حكم عسكري ==================
+    function buildRulingMessage() {
+      const fileNum = (document.getElementById('rulFileNum')?.value || '').trim() || '223323';
+      const solMention = formatMention(document.getElementById('rulSoldierId')?.value, '@r1.65');
+      const penalty = formatCompositePenalty(
+        document.getElementById('rulPenaltyText')?.value,
+        document.getElementById('rulPenaltyAmount')?.value,
+        document.getElementById('rulPenaltyUnit')?.value,
+        document.getElementById('rulPenaltyDelay')?.value
+      );
+      const reason = cleanChargeTitle(document.getElementById('rulReason')?.value);
+      const reasonText = reason === 'غير محدد' ? 'عدم تغيير المسمى الميداني' : reason;
+
+      return [
+        '**﷽**',
+        '',
+        '**  قرار حكم صادر من :**',
+        '',
+        '<@&1071933312588857395>  ',
+        '',
+        `**وبناء على ماورد في ملف التحقيق ${fileNum}  **`,
+        '',
+        '** على العسكري المذكور أدناه :**',
+        '',
+        `${solMention}  `,
+        '',
+        ' ** وبعد ماتم مناقشته مع المجلس العسكري والقُضاه فقد تقرر على المُدين اعلاه بالحكم**',
+        ' ',
+        '**الحكم :**',
+        '',
+        `** \`${penalty}\`  **`,
+        ' ',
+        '**السبب :**',
+        '',
+        `** \`${reasonText}\`  **`,
+        '',
+        '**ترسل نسخة لـ** <@&1071933319362654329> ',
+        '',
+        '**رئاسة الشرطة العسكرية  ** ',
+        '',
+        '<@715012981171159060>        ',
+        '',
+        '<@&1071933293865480192> ',
+        '',
+        '<@1098355352514330765> ',
+        '',
+        '<@&1071933294473662505> ',
+        '',
+        '<@697432773639536661>'
+      ].join('\n');
+    }
+
+    // تأخير الترقية المرتبط بالإنذار الوظيفي حسب الفئة ومستوى الوظيفي
+    const PROMOTION_DELAY_DAYS = {
+      enlisted: { 1: 0, 2: 7, 3: 14 },
+      officer: { 1: 7, 2: 14, 3: 21 }
+    };
+
+    function getFunctionalPenaltyLevel(text) {
+      const t = (text || '').trim();
+      if (!/وظيفي/.test(t)) return 0;
+      if (/ثالث|أخير/.test(t)) return 3;
+      if (/ثاني/.test(t)) return 2;
+      if (/أول/.test(t)) return 1;
+      return 0;
+    }
+
+    function formatPromotionDelay(days) {
+      if (!days) return '';
+      return `تأخير ترقية ${days === 7 ? '7 أيام' : days + ' يوم'}`;
+    }
+
+    function getPromotionDelayLabel(text, isOfficer) {
+      const level = getFunctionalPenaltyLevel(text);
+      if (!level) return '';
+      const days = (isOfficer ? PROMOTION_DELAY_DAYS.officer : PROMOTION_DELAY_DAYS.enlisted)[level] || 0;
+      return formatPromotionDelay(days);
+    }
+
+    function syncRulingDelay() {
+      const delayEl = document.getElementById('rulPenaltyDelay');
+      if (!delayEl) return;
+      const penText = document.getElementById('rulPenaltyText')?.value || '';
+      const isOfficer = (document.getElementById('rulRankType')?.value || 'فرد') === 'ضابط';
+      delayEl.value = getPromotionDelayLabel(penText, isOfficer);
+    }
+
+    function autoFillPenaltyByRankAndReason() {
+      const rank = document.getElementById('rulSoldierRank')?.value || '';
+      const reason = (document.getElementById('rulReason')?.value || '').trim();
+      const penTextEl = document.getElementById('rulPenaltyText');
+      const penAmtEl = document.getElementById('rulPenaltyAmount');
+      const penUnitEl = document.getElementById('rulPenaltyUnit');
+      const penDelayEl = document.getElementById('rulPenaltyDelay');
+      const rankTypeEl = document.getElementById('rulRankType');
+
+      if (!reason || !penTextEl || !penAmtEl || !penUnitEl) return;
+      if (penDelayEl) penDelayEl.value = '';
+
+      const officerRanks = new Set(['mulazim', 'mulazim_awwal', 'naqeeb', 'raed', 'muqaddam_rukn', 'aqeed_rukn', 'ameed_rukn']);
+      const isOfficer = officerRanks.has(rank);
+
+      if (rankTypeEl && rank) {
+        rankTypeEl.value = isOfficer ? 'ضابط' : 'فرد';
+      }
+
+      const r = reason.replace(/\s+/g, ' ');
+
+      // 1) الأحكام الثابتة أولاً
+      if (r.includes('اعتراض على حكم صحيح')) {
+        penTextEl.value = 'إنذار شفهي أخير';
+        penAmtEl.value = '500';
+        penUnitEl.value = 'ألف';
+        return;
+      }
+      if (r.includes('عدم تسجيل الدخول في الخدمة')) {
+        penTextEl.value = 'إنذار شفهي أول';
+        penUnitEl.value = 'ألف';
+        if (rank === 'jundi' || rank === 'jundi_awwal') penAmtEl.value = '150';
+        else if (rank === 'arif_wakeel' || rank === 'raqeeb_awwal' || rank === 'raees_ruqaba') penAmtEl.value = '250';
+        else if (isOfficer) penAmtEl.value = '350';
+        return;
+      }
+      if (r.includes('عدم الالتزام بنموذج الفصل اثناء سيناريو')) {
+        if (isOfficer) {
+          penTextEl.value = 'درجة أولى';
+          penAmtEl.value = '';
+        } else {
+          penTextEl.value = 'إنذار شفهي أول';
+          penAmtEl.value = '250';
+          penUnitEl.value = 'ألف';
+        }
+        return;
+      }
+      if (r.includes('اهمال المركبة')) {
+        penTextEl.value = 'غرامة فقط';
+        penUnitEl.value = 'ألف';
+        if (rank === 'jundi' || rank === 'jundi_awwal') penAmtEl.value = '200';
+        else if (rank === 'arif_wakeel' || rank === 'raqeeb_awwal' || rank === 'raees_ruqaba') penAmtEl.value = '300';
+        else if (isOfficer) penAmtEl.value = '500';
+        return;
+      }
+      if (r.includes('مخالفة قوانين رسائل ادارة الشيرف')) {
+        penTextEl.value = 'إنذار شفهي أول';
+        penAmtEl.value = '150';
+        penUnitEl.value = 'ألف';
+        return;
+      }
+      if (r.includes('التعرض للسجن الرقابي اثناء الاجازة')) {
+        penTextEl.value = 'غرامة لكل ساعة';
+        penUnitEl.value = 'ألف';
+        penAmtEl.value = isOfficer ? '500' : '100';
+        return;
+      }
+      if (r.includes('عدم مطابقة المسمى في الفايف ام للأفراد')) {
+        penTextEl.value = 'إنذار شفهي أول';
+        penAmtEl.value = (rank === 'arif_wakeel' || rank === 'raqeeb_awwal' || rank === 'raees_ruqaba') ? '350' : '250';
+        penUnitEl.value = 'ألف';
+        return;
+      }
+      if (r.includes('عدم مطابقة المسمى في الفايف ام للضباط')) {
+        if (rank === 'raed' || rank === 'muqaddam_rukn' || rank === 'aqeed_rukn' || rank === 'ameed_rukn') {
+          penTextEl.value = 'إنذار أخير';
+          penAmtEl.value = '1';
+          penUnitEl.value = 'مليون';
+        } else {
+          penTextEl.value = 'إنذار أول وثاني';
+          penAmtEl.value = '550';
+          penUnitEl.value = 'ألف';
+        }
+        return;
+      }
+      if (r.includes('تلفيت من الدسكورد')) {
+        penTextEl.value = 'فصل + منع توظيف 14 يوم + منع نهائي';
+        penAmtEl.value = '1';
+        penUnitEl.value = 'مليون';
+        return;
+      }
+      if (r.includes('تخطي مراجع لمنسوبي الشرطة العسكرية')) {
+        penTextEl.value = 'إعفاء من الشرطة العسكرية بعد مراجعة الرئاسة';
+        penAmtEl.value = '';
+        return;
+      }
+
+      if (!rank) return;
+
+      // 2) مصفوفة الرتب والدرجات (1 إلى 7)
+      const RANK_MATRIX = {
+        jundi: {
+          1: { text: 'شفهي أول', amt: '150', unit: 'ألف' },
+          5: { text: 'مراجعة المسؤولين والمشرفين', amt: '', unit: 'ألف' },
+          6: { text: 'مراجعة المسؤولين والمشرفين', amt: '', unit: 'ألف' },
+          7: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' }
+        },
+        jundi_awwal: {
+          1: { text: 'شفهي أول', amt: '200', unit: 'ألف' },
+          2: { text: 'شفهي ثاني', amt: '200', unit: 'ألف' },
+          5: { text: 'مراجعة المسؤولين والمشرفين', amt: '', unit: 'ألف' },
+          6: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' },
+          7: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' }
+        },
+        arif_wakeel: {
+          1: { text: 'شفهي أول', amt: '250', unit: 'ألف' },
+          2: { text: 'شفهي ثاني', amt: '300', unit: 'ألف' },
+          3: { text: 'شفهي أخير', amt: '350', unit: 'ألف' },
+          4: { text: 'إنذار وظيفي أول', amt: '450', unit: 'ألف' },
+          5: { text: 'إنذار وظيفي ثاني', amt: '500', unit: 'ألف' },
+          6: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' },
+          7: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' }
+        },
+        raqeeb_awwal: {
+          1: { text: 'شفهي أول', amt: '300', unit: 'ألف' },
+          2: { text: 'شفهي ثاني', amt: '350', unit: 'ألف' },
+          3: { text: 'شفهي أخير', amt: '400', unit: 'ألف' },
+          4: { text: 'وظيفي أول', amt: '500', unit: 'ألف' },
+          5: { text: 'إنذار وظيفي ثاني', amt: '500', unit: 'ألف' },
+          6: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' },
+          7: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' }
+        },
+        raees_ruqaba: {
+          1: { text: 'شفهي أول', amt: '300', unit: 'ألف' },
+          2: { text: 'شفهي ثاني', amt: '400', unit: 'ألف' },
+          3: { text: 'شفهي أخير', amt: '450', unit: 'ألف' },
+          4: { text: 'وظيفي أول', amt: '500', unit: 'ألف' },
+          5: { text: 'إنذار وظيفي ثاني', amt: '500', unit: 'ألف' },
+          6: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' },
+          7: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' }
+        },
+        mulazim: {
+          1: { text: 'شفهي أول', amt: '500', unit: 'ألف' },
+          2: { text: 'شفهي أخير', amt: '450', unit: 'ألف' },
+          3: { text: 'وظيفي أول', amt: '1', unit: 'مليون' },
+          4: { text: 'إنذار وظيفي ثاني', amt: '1', unit: 'مليون' },
+          5: { text: 'كسر رتبة بعد مراجعة المسؤولين', amt: '', unit: 'ألف' },
+          6: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' },
+          7: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' }
+        },
+        mulazim_awwal: {
+          1: { text: 'شفهي أخير', amt: '350', unit: 'ألف' },
+          2: { text: 'إنذار وظيفي أول', amt: '1', unit: 'مليون' },
+          3: { text: 'إنذار وظيفي ثاني', amt: '1', unit: 'مليون' },
+          4: { text: 'إنذار وظيفي ثاني', amt: '1', unit: 'مليون' },
+          5: { text: 'كسر رتبة بعد مراجعة المسؤولين', amt: '', unit: 'ألف' },
+          6: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' },
+          7: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' }
+        },
+        naqeeb: {
+          1: { text: 'شفهي أخير', amt: '400', unit: 'ألف' },
+          2: { text: 'إنذار وظيفي أول', amt: '1', unit: 'مليون' },
+          3: { text: 'إنذار وظيفي ثاني', amt: '1', unit: 'مليون' },
+          4: { text: 'إنذار وظيفي ثاني', amt: '1', unit: 'مليون' },
+          5: { text: 'كسر رتبة بعد مراجعة المسؤولين', amt: '', unit: 'ألف' },
+          6: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' },
+          7: { text: 'تقديرية تصل إلى الفصل من الخدمة', amt: '', unit: 'ألف' }
+        },
+        raed: {
+          1: { text: 'إنذار وظيفي أول', amt: '1', unit: 'مليون' },
+          2: { text: 'إنذار وظيفي أول', amt: '1', unit: 'مليون' },
+          3: { text: 'إنذار وظيفي ثاني', amt: '1', unit: 'مليون' },
+          7: { text: 'تقديري ويُرفع للمسؤولين والرئاسة', amt: '', unit: 'ألف' }
+        },
+        muqaddam_rukn: {
+          1: { text: 'إنذار وظيفي أول', amt: '1', unit: 'مليون' },
+          2: { text: 'وظيفي ثاني', amt: '1', unit: 'مليون' },
+          3: { text: 'وظيفي ثاني', amt: '2', unit: 'مليون' }
+        },
+        aqeed_rukn: {
+          1: { text: 'إنذار وظيفي أول', amt: '1', unit: 'مليون' },
+          2: { text: 'وظيفي ثاني', amt: '1.5', unit: 'مليون' },
+          3: { text: 'وظيفي أخير', amt: '2', unit: 'مليون' }
+        },
+        ameed_rukn: {
+          1: { text: 'إنذار وظيفي أول', amt: '1', unit: 'مليون' },
+          2: { text: 'وظيفي ثاني', amt: '2', unit: 'مليون' },
+          3: { text: 'وظيفي أخير', amt: '2', unit: 'مليون' }
+        }
+      };
+
+      const matchedCharge = CHARGES.find(c => r.includes(c.title.replace(/\s+/g, ' ').trim()));
+      const degree = matchedCharge && typeof matchedCharge.degree === 'number' ? matchedCharge.degree : null;
+      if (!degree) return;
+
+      const entry = RANK_MATRIX[rank]?.[degree];
+      if (!entry) return;
+
+      penTextEl.value = entry.text;
+      penAmtEl.value = entry.amt || '';
+      penUnitEl.value = entry.unit || 'ألف';
+      syncRulingDelay();
+    }
+
+    function updateRulingPreview() {}
+
+    function resetRulingForm() {
+      document.getElementById('rulFileNum').value = '';
+      document.getElementById('rulSoldierId').value = '';
+      document.getElementById('rulRankType').selectedIndex = 0;
+      const soldierRankEl = document.getElementById('rulSoldierRank');
+      if (soldierRankEl) soldierRankEl.selectedIndex = 0;
+      document.getElementById('rulPenaltyText').value = '';
+      document.getElementById('rulPenaltyAmount').value = '';
+      document.getElementById('rulPenaltyUnit').selectedIndex = 0;
+      const delayEl = document.getElementById('rulPenaltyDelay');
+      if (delayEl) delayEl.selectedIndex = 0;
+      document.getElementById('rulReason').value = '';
+      updateRulingPreview();
+    }
+
+    // ================== PAGE 3: إسقاط حكم عسكري ==================
+    function buildDropMessage() {
+      const judgeMention = formatMention(document.getElementById('dropJudgeId').value, '@xjb');
+      const issuerMention = formatMention(document.getElementById('dropIssuerId').value, '@r1.65');
+      const targetMention = formatMention(document.getElementById('dropTargetId').value, '@hm9033');
+      const penalty = (document.getElementById('dropPenalty').value || '').trim() || '200 الف';
+      const link = (document.getElementById('dropLink').value || '').trim() || 'https://discord.com/channels/@me/1574841957983977532/1583817611580543028';
+
+      return [
+        '**﷽**',
+        '',
+        '**بعد مراجعة الانظمه والقوانين فقد امرنا بما هو ات **',
+        '',
+        '**قرار اسقاط حكم صادر من قبل القاضي** :',
+        '',
+        `${judgeMention} `,
+        '',
+        '**بأمر من معالي**  :  ',
+        '',
+        `${issuerMention}        `,
+        '',
+        '**على العسكري المذكور ادناه** :',
+        '',
+        `${targetMention} `,
+        '',
+        '**الحكم :**',
+        '',
+        `**\`${penalty} \`**`,
+        '',
+        link,
+        '',
+        '**ترسل نسخة لـ** <@&1071933319362654329>  ',
+        '',
+        '**رئاسة الشرطة العسكرية** ',
+        '',
+        '<@715012981171159060> ',
+        '',
+        '<@929874150829465600>',
+        '',
+        '<@&1071933293865480192> ',
+        '',
+        '<@1098355352514330765> ',
+        '',
+        '<@&1071933294473662505> ',
+        '',
+        '<@697432773639536661>'
+      ].join('\n');
+    }
+
+    function updateDropPreview() {}
+
+    function saveDropBannerUrl() {
+      const url = (document.getElementById('dropBannerUrl')?.value || '').trim();
+      try { localStorage.setItem('sheriff_drop_banner_url', url); } catch (e) {}
+    }
+
+    function copyDropBanner() {
+      const savedUrl = (document.getElementById('dropBannerUrl')?.value || '').trim();
+      if (savedUrl) {
+        copyRaw(savedUrl, 'تم نسخ رابط بانر الـ GIF للدسكورد');
+        return;
+      }
+      const banner = [
+        '━━━━━━━━━━━━━━━━━━',
+        '📜 **مجلس القضاء العسكري • إسقاط حكم عسكري**',
+        '━━━━━━━━━━━━━━━━━━'
+      ].join('\n');
+      copyRaw(banner, 'تم نسخ البانر للدسكورد');
+    }
+
+    function resetDropForm() {
+      document.getElementById('dropJudgeId').value = '';
+      document.getElementById('dropIssuerId').value = '';
+      document.getElementById('dropTargetId').value = '';
+      document.getElementById('dropPenalty').value = '';
+      document.getElementById('dropLink').value = '';
+      updateDropPreview();
+    }
+
+    // ================== PAGE 4: الفصل ==================
+    function toggleDismissalCustomType() {
+      const typeEl = document.getElementById('disType');
+      const customEl = document.getElementById('disTypeCustom');
+      if (!typeEl || !customEl) return;
+      const isOther = typeEl.value === 'أخرى';
+      customEl.classList.toggle('hidden', !isOther);
+      if (isOther) customEl.focus();
+    }
+    function getDismissalTypeValue() {
+      const typeEl = document.getElementById('disType');
+      const customEl = document.getElementById('disTypeCustom');
+      if (typeEl?.value === 'أخرى') return (customEl?.value || '').trim() || 'فصل من السلك العسكري';
+      return typeEl?.value || 'فصل من السلك العسكري + منع توظيف 14 يوم + غرامة مليون';
+    }
+    function saveDismissalBannerUrl() {
+      const url = (document.getElementById('disBannerUrl')?.value || '').trim();
+      try { localStorage.setItem('sheriff_dismissal_banner_url', url); } catch (e) {}
+    }
+    function copyDismissalBanner() {
+      const savedUrl = (document.getElementById('disBannerUrl')?.value || '').trim();
+      if (savedUrl) { copyRaw(savedUrl, 'تم نسخ رابط بانر الـ GIF للدسكورد'); return; }
+      copyRaw('━━━━━━━━━━━━━━━━━━\n🚫 **مجلس القضاء العسكري • قرار فصل**\n━━━━━━━━━━━━━━━━━━', 'تم نسخ البانر للدسكورد');
+    }
+    function buildDismissalMessage() {
+      const fileNum = (document.getElementById('disFileNum')?.value || '').trim() || '27672';
+      const solMention = formatMention(document.getElementById('disSoldierId')?.value, '<@816706002144591943>');
+      const solName = (document.getElementById('disSoldierName')?.value || '').trim();
+      const disType = getDismissalTypeValue();
+      const reason = cleanChargeTitle(document.getElementById('disReason')?.value);
+      const reasonText = reason === 'غير محدد' ? 'تواجد في مدن اخرى' : reason;
+
+      const soldierLines = solName ? [solMention, solName] : [solMention];
+
+      return [
+        '**﷽**',
+        '',
+        '**  قرار حكم صادر من :**',
+        '',
+        '<@&1071933312588857395>  ',
+        '',
+        `**وبناء على ماورد في ملف التحقيق ${fileNum}  **`,
+        '',
+        '** على العسكري المذكور أدناه :**',
+        '',
+        ...soldierLines,
+        '',
+        '',
+        ' ** وبعد ماتم مناقشته مع المجلس العسكري والقُضاه فقد تقرر على المُدين اعلاه بالحكم**',
+        ' ',
+        '**الحكم :**',
+        '',
+        `** \`${disType}\`  **`,
+        ' ',
+        '**السبب :**',
+        '',
+        `** \`${reasonText}\`  **`,
+        '',
+        '**ترسل نسخة لـ** <@&1071933319362654329> ',
+        '',
+        '**رئاسة الشرطة العسكرية  ** ',
+        '',
+        '<@715012981171159060>        ',
+        '',
+        '<@&1071933293865480192> ',
+        '',
+        '<@1098355352514330765> ',
+        '',
+        '<@&1071933294473662505> ',
+        '',
+        '<@697432773639536661>'
+      ].join('\n');
+    }
+
+    function resetDismissalForm() {
+      ['disFileNum', 'disSoldierId', 'disSoldierName', 'disReason'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const typeEl = document.getElementById('disType');
+      if (typeEl) typeEl.selectedIndex = 0;
+    }
+
+    // ================== PAGE 5: اللائحة والتنويهات ==================
+    function populateDatalist() {
+      const dl = document.getElementById('allChargesList');
+      dl.innerHTML = CHARGES.map(c => `<option value="[${c.code}] ${c.title}"></option>`).join('');
+    }
+
+    function renderRefFilters() {
+      const opts = [
+        { id: 'all', label: 'الكل' },
+        { id: '1', label: 'د 1' },
+        { id: '2', label: 'د 2' },
+        { id: '3', label: 'د 3' },
+        { id: '4', label: 'د 4' },
+        { id: '5', label: 'د 5' },
+        { id: '6', label: 'د 6' },
+        { id: '7', label: 'د 7' },
+        { id: 'ثابت', label: 'الأحكام الثابتة' }
+      ];
+      document.getElementById('refFilters').innerHTML = opts.map(o => {
+        const active = activeRefFilter === o.id;
+        return `<button onclick="setRefFilter('${o.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+          active ? 'bg-tealAccent text-navyBg' : 'bg-inputBg/70 text-slate-300 hover:text-white'
+        }">${o.label}</button>`;
+      }).join('');
+    }
+
+    function setRefFilter(id) {
+      activeRefFilter = id;
+      renderRefFilters();
+      renderReferenceList();
+    }
+
+    function renderReferenceList() {
+      const q = (document.getElementById('refSearch').value || '').trim().toLowerCase();
+      const filtered = CHARGES.filter(c => {
+        const matchDeg = activeRefFilter === 'all' || String(c.degree) === activeRefFilter;
+        const matchQ = !q || c.title.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || String(c.degree).includes(q);
+        return matchDeg && matchQ;
+      });
+
+      document.getElementById('refChargesList').innerHTML = filtered.length
+        ? filtered.map(c => `
+          <div class="p-2.5 rounded-lg bg-navyBg/70 border border-slate-700/60">
+            <div class="flex items-center gap-2 mb-0.5">
+              <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-tealAccent/15 text-tealAccent">${c.code}</span>
+              <span class="text-[10px] text-slate-400">${c.degree === 'ثابت' ? 'الأحكام الثابتة' : 'درجة ' + c.degree}</span>
+            </div>
+            <div class="text-xs font-medium text-white">${c.title}</div>
+            ${c.penalty ? `<div class="text-[11px] text-tealAccent/90 mt-0.5">${c.penalty}</div>` : ''}
+          </div>
+        `).join('')
+        : `<div class="text-center py-4 text-xs text-slate-400">لا توجد نتائج مطابقة</div>`;
+    }
+
+    function renderRefNotes() {
+      const notesEl = document.getElementById('refNotesList');
+      if (!notesEl) return;
+      notesEl.innerHTML = IMPORTANT_NOTES.map(n => `
+        <li class="flex items-start gap-2">
+          <span class="text-tealAccent font-bold">•</span>
+          <span>${n}</span>
+        </li>
+      `).join('');
+    }
+
+
+    // ================== PASSCODE LOCK (1994) ==================
+    const SECRET_PASSCODE = '1994';
+    function isPasscodeUnlocked() {
+      try { return sessionStorage.getItem('sheriff_unlocked_1994') === '1'; } catch (e) { return false; }
+    }
+    function applyLockState() {
+      const lockEl = document.getElementById('passcodeLock');
+      if (!lockEl) return;
+      if (isPasscodeUnlocked()) {
+        lockEl.classList.add('hidden');
+      } else {
+        lockEl.classList.remove('hidden');
+        setTimeout(() => {
+          const inp = document.getElementById('passcodeInput');
+          if (inp) inp.focus();
+        }, 50);
+      }
+    }
+    function verifyPasscode(e) {
+      if (e) e.preventDefault();
+      const inp = document.getElementById('passcodeInput');
+      const err = document.getElementById('passcodeError');
+      const val = (inp?.value || '').trim();
+      if (val === SECRET_PASSCODE) {
+        try { sessionStorage.setItem('sheriff_unlocked_1994', '1'); } catch (ex) {}
+        if (err) err.classList.add('hidden');
+        applyLockState();
+        showToast('تم التحقق بنجاح');
+      } else {
+        if (err) err.classList.remove('hidden');
+        if (inp) {
+          inp.value = '';
+          inp.focus();
+        }
+      }
+    }
+
+    // ================== INIT ==================
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedTheme = localStorage.getItem('sheriff_bg_theme');
+        if (savedTheme) setBgTheme(savedTheme);
+        const savedBgImage = localStorage.getItem(BG_IMAGE_STORAGE_KEY);
+        if (savedBgImage) applyBgImage(savedBgImage, { skipSave: true });
+        const savedBanner = localStorage.getItem('sheriff_ruling_banner_url');
+        const bannerEl = document.getElementById('rulBannerUrl');
+        if (bannerEl) bannerEl.value = savedBanner || DEFAULT_RULING_BANNER_URL;
+
+        const savedDropBanner = localStorage.getItem('sheriff_drop_banner_url');
+        const dropBannerEl = document.getElementById('dropBannerUrl');
+        if (dropBannerEl) dropBannerEl.value = savedDropBanner || DEFAULT_DROP_BANNER_URL;
+
+        const savedDisBanner = localStorage.getItem('sheriff_dismissal_banner_url');
+        const disBannerEl = document.getElementById('disBannerUrl');
+        if (disBannerEl) disBannerEl.value = savedDisBanner || DEFAULT_DISMISSAL_BANNER_URL;
+      } catch (e) {}
+      populateDatalist();
+      renderRefFilters();
+      renderReferenceList();
+      renderRefNotes();
+      applyLockState();
+      switchView('home');
+    });
+  </script>
+</body>
+</html>
